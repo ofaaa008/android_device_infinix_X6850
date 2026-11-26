@@ -243,3 +243,35 @@ True`), `git lfs fsck --pointers` clean, largest non-LFS blob 48.4 MB.
 Deliberate difference from the reference repo: `tee.img` and `tkv.img` are not
 published, per the earlier instruction not to publish them. Flipping that is a
 one-line change to DENY, left for the user to decide.
+
+## Pre-flight before renting a build machine
+
+The tree had never been compiled and the only machine available (Ryzen 5 5500GT,
+8 GB) cannot build Android 16. Rather than discover breakage on a paid server,
+added `tools/preflight.py` (15 checks) and fixed what it found:
+
+- `BOARD_SUPER_PARTITION_main_GROUP_SIZE` was missing. `lpdump` reports the
+  stock group limit as 10173579264 bytes for both main_a and main_b; without it
+  lpmake has no budget and the build aborts before compiling anything.
+- `sepolicy/private` and `sepolicy/public` were referenced by BoardConfig but
+  did not exist. Both are now present with a README explaining why they are
+  empty (the build fails on a missing directory).
+- `BOARD_VENDOR := Infinix` in lineage_X6850.mk was wrong on two counts: the
+  reference X6882 tree does not set it at all, and a capitalised value would
+  produce `vendor/Infinix/...` if anything ever used it as a path. Removed.
+- `PRODUCT_MODEL` said "Infinix Note 40 Pro" while stock
+  `ro.product.vendor.model` is "Infinix X6850". Aligned to the stock value.
+
+Two bugs in preflight itself were found by running it: an unterminated loop on
+`PRODUCT_COPY_FILES += \` (searching for the newline from the newline itself),
+and SYMLINK targets being device-absolute (`/vendor/bin/x`) rather than
+partition-relative.
+
+Also measured what a build actually needs from the 11 GB dump: only `vendor`
+(3620 entries, 1696 MiB), `system_ext` (592, 343 MiB) and `vendor_dlkm`
+(215, 36 MiB) are referenced by proprietary-files.txt — 2.0 GiB total, not
+11 GB. `tools/server-build.sh` rsyncs exactly those three.
+
+Both trees are now in git and pushed private:
+`ofaaa008/android_device_infinix_X6850` (63 files) and
+`ofaaa008/android_device_infinix_X6850-kernel` (446 files, 93 MB).

@@ -130,6 +130,24 @@ Full MTK service firmware, already extracted:
 - `vendor/lib/modules` symlink is assumed to come from the platform; unverified
   until a vendorimage is built.
 
+## Device tree (in git since the pre-flight pass)
+
+`https://github.com/ofaaa008/android_device_infinix_X6850` — private, branch
+`main`, 63 files. `https://github.com/ofaaa008/android_device_infinix_X6850-kernel`
+— private, 446 files, 93 MB.
+
+`make preflight` runs 15 static checks and passes. It exists because the tree
+cannot be compiled locally; it verifies proprietary-files resolution
+(4427 entries + 554 symlink targets), PRODUCT_COPY_FILES sources, the sepolicy
+directories BoardConfig points at, the prebuilt kernel and every module in both
+`modules.load` lists (181 + 187), fstab against AB_OTA_PARTITIONS, and the VINTF
+XML.
+
+Fixed by that pass: missing `BOARD_SUPER_PARTITION_main_GROUP_SIZE`
+(10173579264, from `lpdump`), missing `sepolicy/{private,public}` directories,
+a bogus `BOARD_VENDOR := Infinix`, and a `PRODUCT_MODEL` that did not match
+stock.
+
 ## Dump repo (published)
 
 `https://github.com/ofaaa008/X6850-Dumps` — private, commit `2cecdcb`,
