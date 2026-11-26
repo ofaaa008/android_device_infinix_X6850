@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Device-specific SELinux policy for Infinix X6850 (mt6789).
+#
+# This follows the same approach as the existing X6882 tree: the shared MTK
+# policy at device/mediatek/sepolicy_vndr is pulled in by
+# device/mediatek/SEPolicy.mk, and only X6850-specific rules live here.
+#
+# TODO: after the first boot on the build server image:
+#   1. Boot in permissive mode and collect `adb shell dmesg | grep avc`.
+#   2. Convert each denial into a typed rule, preferring type_transition or
+#      genfscon over blanket allow rules.
+#   3. Run `make selinux_policy` and verify with `sepolicy-analyze`.
+#
+# The file is intentionally limited to label declarations for the X6850 block
+# devices that the stock vendor init scripts reference, so that the build does
+# not fail on unlabelled paths that are absent from a fresh ROM image.

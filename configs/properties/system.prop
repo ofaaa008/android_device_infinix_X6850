@@ -1,0 +1,18 @@
+# Fstab prefix used by Android post-install services.
+ro.postinstall.fstab.prefix=/system
+
+# USB storage / MTP
+ro.sys.usb.storage.type=mtp
+
+# File-based encryption filename mode.
+ro.crypto.volume.filenames_mode=aes-256-cts
+
+# Trustonic keymaster/gatekeeper implementation is advertised by the stock
+# X6850 vendor image (vendor/lib64/hw/gatekeeper.trustonic.so).
+ro.hardware.gatekeeper=trustonic
+ro.vendor.mtk_tee_gp_support=1
+ro.vendor.mtk_trustonic_tee_support=1
+keymaster_ver=4.1
+
+# Base display density from the matching X6850 vendor build (PRODUCT_PROPERTY_OVERRIDES).
+ro.sf.lcd_density=480

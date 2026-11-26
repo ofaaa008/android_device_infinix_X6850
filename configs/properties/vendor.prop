@@ -1,0 +1,22 @@
+# Vendor properties carried over from the matching X6850 vendor image.
+# Only entries that LineageOS 23.2 does not generate itself belong here.
+
+# The stock product property source order is
+# tr_product,product,odm,vendor,system. With tr_product absent in Lineage,
+# fall back to product first so device naming still resolves.
+ro.product.property_source_order=product,odm,vendor,system
+
+# MTK power/perf HAL (vendor.mediatek.hardware.mtkpower@1.2)
+ro.vendor.powerhal.encode=1
+ro.vendor.powerhal_fling_mode_support=1
+vendor.boostfwk.fling_distance_dp=20
+vendor.boostfwk.aosp_move=1
+vendor.boostfwk.launcher_use_interaction=1
+vendor.boostfwk.aosp_fling=1
+
+# Sensor HAL rc name, imported by init.mt6789.rc.
+ro.vendor.init.sensor.rc=init.sensor_2_0.rc
+
+# MTK F2FS support and camera HAL server flag used by the stock vendor.
+ro.vendor.mtk_f2fs_enable=1
+ro.vendor.camera_tran_hal_server_support=1
