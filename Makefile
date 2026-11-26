@@ -5,7 +5,7 @@
 
 VENDOR := infinix
 DEVICE := X6850
-DUMP ?= $(HOME)/Infinix-X6850-dump
+DUMP ?= $(HOME)/firmware/x6850
 TREE ?=
 # Partitions to materialise under <dump>/<partition>/. Only the first four feed
 # proprietary-files.txt; system/product are extracted for build.prop provenance
@@ -16,7 +16,7 @@ SUPER ?= logical
 REPO ?= $(HOME)/X6850-Dumps
 KERNEL ?= $(HOME)/android_device_infinix_$(DEVICE)-kernel
 
-.PHONY: help symlinks manifests manifests-git stages blobs kernel tree dump fw dump-repo
+.PHONY: help symlinks manifests manifests-git stages blobs kernel tree dump fw dump-repo preflight server-build
 
 help:
 	@echo "make dump       - pull the firmware from a rooted device into \$$DUMP"
@@ -30,6 +30,8 @@ help:
 	@echo "make kernel     - fill \$$KERNEL from the dump (kernel, DT, DTBO, modules)"
 	@echo "make blobs      - copy referenced blobs into \$$ROM/vendor/$(VENDOR)/$(DEVICE)"
 	@echo "make stages     - show what the build expects before lunch"
+	@echo "make preflight  - static checks that would otherwise fail on the build server"
+	@echo "make server-build SERVER=user@host [TARGET=...] - rsync + build remotely"
 
 dump:
 	tools/dump-device.sh -o "$(DUMP)" --super "$(SUPER)"
@@ -76,3 +78,9 @@ stages:
 	@echo "4. make blobs ROM=<lineage> (fills vendor/$(VENDOR)/$(DEVICE))"
 	@echo "5. cd \$$ROM && . build/envsetup.sh && lunch lineage_$(DEVICE)-userdebug"
 	@echo "6. make -j\$$(nproc) vendorimage systemimage bootimage vendor_bootimage dtboimage"
+
+preflight:
+	python3 tools/preflight.py "$(DUMP)"
+
+server-build:
+	tools/server-build.sh "$(SERVER)" $(if $(TARGET),"$(TARGET)",)
