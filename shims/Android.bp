@@ -1,0 +1,6 @@
+cc_library_shared {
+    name: "libshim_x6850_base",
+    srcs: ["libbase_shim.cpp"],
+    shared_libs: ["libbase"],
+    vendor: true,
+}

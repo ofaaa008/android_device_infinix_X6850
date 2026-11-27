@@ -27,17 +27,4 @@
         <name>android.system.wifi.keystore</name>
         <version>1.0</version>
     </hal>
-    <!--
-        The stock matrix also carried
-
-            <vendor-ndk><version>31</version></vendor-ndk>
-            <system-sdk><version>31</version></system-sdk>
-
-        which pin the vendor side to the Android 12 baseline the stock system
-        image was built for. They are dropped here: this ROM ships an Android 16
-        system, and a device matrix that demands VNDK 31 from a system that no
-        longer publishes versioned VNDK directories fails the boot-time VINTF
-        check. The vendor blobs still get their VNDK 31 ABI from the `-v31`
-        shims in vndk/v31/ (see Android.bp and extract-files.py).
-    -->
 </compatibility-matrix>

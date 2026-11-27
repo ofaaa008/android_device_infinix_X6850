@@ -1,0 +1,102 @@
+# Audio
+persist.vendor.anr.dumpthr=1
+ro.audio.silent=0
+ro.audio.usb.period_us=16000
+ro.camera.sound.forced=0
+ro.config.alarm_vol_default=13
+ro.config.media_vol_default=13
+ro.config.system_vol_default=15
+ro.config.vc_call_vol_steps=9
+
+# Blur
+ro.sf.blurs_are_expensive=1
+ro.surface_flinger.supports_background_blur=1
+
+# Camera
+vendor.camera.tran.nums=1
+
+# Dalvik
+dalvik.vm.dex2oat64.enabled=true
+pm.dexopt.install=speed-profile
+pm.dexopt.bg-dexopt=speed-profile
+pm.dexopt.boot=verify
+pm.dexopt.first-boot=verify
+pm.dexopt.ab-ota=speed-profile
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.boot-dex2oat-threads=6
+dalvik.vm.image-dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.image-dex2oat-threads=6
+
+# Graphics
+ro.opengles.version=196610
+
+# IMS
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+
+# Iorapd
+iorapd.perfetto.enable=false
+iorapd.readahead.enable=false
+persist.device_config.runtime_native_boot.iorap_readahead_enable=false
+ro.iorapd.enable=false
+
+# IPO
+sys.ipo.disable=1
+sys.ipo.pwrdncap=2
+
+# Low Memory Killer
+ro.config.per_app_memcg=false
+
+# Media
+media.stagefright.thumbnail.prefer_hw_codecs=true
+vendor.mtk_thumbnail_optimization=true
+
+# MTK vendor
+ro.vendor.mtk_omacp_support=1
+ro.vendor.mtk_telephony_add_on_policy=0
+
+# Performance
+security.perf_harden=1
+
+# Radio
+persist.sys.radio.force_lte_ca=true
+
+# SLA
+ro.vendor.net.enable_sla=1
+
+# Thermal Management
+persist.thermal_config.mitigation=1
+ro.mtk_thermal_monitor.enabled=true
+
+# Thermal Configuration
+ro.config.thermal_dcs=40
+ro.config.thermal_limit=75
+
+# USB
+ro.sys.usb.bicr=no
+ro.sys.usb.charging.only=yes
+ro.sys.usb.mtp.whql.enable=0
+ro.sys.usb.storage.type=mtp
+ro.usb.connect.keycodes=100,200
+
+# Wi-Fi
+mediatek.wlan.ctia=0
+persist.vendor.wfc.sys_wfc_support=1
+ro.mediatek.wlan.p2p=1
+ro.mediatek.wlan.wsc=1
+wifi.direct.interface=p2p0
+wifi.interface=wlan0
+wifi.tethering.interface=ap0
+
+# Zygote
+zygote.critical_window.minute=10
+
+#Infinity Flags
+ro.product.marketname=Infinix Note 40 4G
+ro.infinity.soc=Mediatek Helio G99
+ro.infinity.battery=5000 mAh
+ro.infinity.display=1080 x 2460, 120 Hz
+ro.infinity.camera=64MP + 2MP + 2MP

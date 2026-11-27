@@ -146,9 +146,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     ANGLE
 
-# Dolby
-$(call inherit-product, hardware/dolby/dolby.mk)
-
 # DRM
 PRODUCT_PACKAGES += \
     com.android.hardware.drm.clearkey
@@ -216,6 +213,7 @@ PRODUCT_PACKAGES += \
     init.insmod.mt6789.cfg \
     init.modem.rc \
     init.mt6789.rc \
+    init.x6853.usb.rc \
     init.mtkgki.rc \
     init.project.rc \
     init.recovery.usb.rc \
@@ -328,6 +326,21 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/com.android.nfc_extras.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/com.android.nfc_extras.xml \
     frameworks/native/data/etc/com.nxp.mifare.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.nxp.mifare.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
+    
+    # Overlays
+PRODUCT_PACKAGES += \
+    FrameworksResTarget \
+    SettingsProviderResTarget \
+    SettingsResTarget \
+    SystemUIResTarget \
+    TetheringConfigTarget \
+    WifiResTarget
+
+PRODUCT_PACKAGES += \
+    LineageApertureOverlayTarget \
+    LineageDialerOverlayTarget \
+    LineageSettingsOverlayTarget \
+    PowerOffAlarmOverlayTarget
 
 # Power
 PRODUCT_PACKAGES += \
@@ -414,7 +427,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
     hardware/google/interfaces \
-    hardware/google/pixel
+    hardware/google/pixel \
 
 # Speed profile services and wifi-service to reduce RAM and storage.
 PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := speed-profile
@@ -427,8 +440,7 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,android_hardware_mediatek_usb,audio_accessory_supported,true)
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek \
-    android.hardware.usb.gadget-service.mediatek \
-    init.mt6789.usb.rc
+    android.hardware.usb.gadget-service.mediatek
 
 # Vendor service manager
 PRODUCT_PACKAGES += \
