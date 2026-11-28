@@ -123,6 +123,30 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.power-V2-ndk_platform.so', 'android.hardware.power-V2-ndk.so'),
     'vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc': blob_fixup()
         .regex_replace('hw/android.hardware.media.c2@1.2-mediatek', 'hw/android.hardware.media.c2@1.2-mediatek-64b'),
+    # These blobs ask for the AHardwareBuffer entry points at the LIBNATIVEWINDOW
+    # version, which libnativewindow no longer declares.
+    (
+        'vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so',
+        'vendor/lib/libneuralnetworks_sl_driver_mtk_prebuilt.so',
+        'vendor/lib64/libvideofilmeffect.so',
+    ): blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_createFromHandle')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+    'vendor/lib64/libmnl.so': blob_fixup()
+        .add_needed('libcutils.so'),
+    # libsegmention calls into the gainference tflite wrapper but only declares
+    # the seginference one, so make the dependency explicit.
+    'vendor/lib64/mt6789/libsegmention.so': blob_fixup()
+        .add_needed('libtflite_native_gainference.so'),
+    # The silead HAL registers into libhidlbase's constructor map, which current
+    # libhidlbase no longer exports; the shim provides it.
+    'vendor/lib64/vendor.silead.hardware.fingerprintext@1.0.so': blob_fixup()
+        .add_needed('libshim_X6850_base.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

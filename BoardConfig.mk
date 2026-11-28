@@ -181,7 +181,8 @@ BOARD_VNDK_VERSION := current
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
-	hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
+	hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml \
+	$(CONFIGS_PATH)/vintf/framework_compatibility_matrix_x6850.xml
 DEVICE_MATRIX_FILE := $(CONFIGS_PATH)/vintf/compatibility_matrix.xml
 DEVICE_MANIFEST_FILE := $(CONFIGS_PATH)/vintf/manifest.xml
 

@@ -1,3 +1,4 @@
+#include <map>
 #include <string>
 #include <string_view>
 
@@ -21,4 +22,15 @@ std::string Trim(const std::string& s) {
 }
 
 }  // namespace base
+
+namespace hardware {
+namespace details {
+
+// The silead fingerprint HAL registers its binder constructors here. The map
+// itself is no longer exported by libhidlbase, so provide the storage; only
+// the map header is shared between the blob and this library.
+std::map<std::string, void*> gBnConstructorMap;
+
+}  // namespace details
+}  // namespace hardware
 }  // namespace android
