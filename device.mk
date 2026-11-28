@@ -92,8 +92,8 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/audio_param/SpeechVol_AudioParam.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/SpeechVol_AudioParam.xml
 
 PRODUCT_PACKAGES += \
-    vendor.mediatek.hardware.bluetooth.audio@2.1.vendor:64 \
-    vendor.mediatek.hardware.bluetooth.audio@2.2.vendor:64
+    vendor.mediatek.hardware.bluetooth.audio@2.1:64 \
+    vendor.mediatek.hardware.bluetooth.audio@2.2:64
 
 # AudioFX
 TARGET_EXCLUDES_AUDIOFX := true
@@ -213,7 +213,7 @@ PRODUCT_PACKAGES += \
     init.insmod.mt6789.cfg \
     init.modem.rc \
     init.mt6789.rc \
-    init.x6853.usb.rc \
+    init.x6850.usb.rc \
     init.mtkgki.rc \
     init.project.rc \
     init.recovery.usb.rc \
@@ -248,7 +248,7 @@ PRODUCT_PACKAGES += \
 # Media
 $(call soong_config_set_bool,android_hardware_mediatek_codec2,link_v33_libstagefright_foundation,true)
 PRODUCT_PACKAGES += \
-    android.hardware.media.c2-mtk-service \
+    android.hardware.media.c2@1.2-mediatek-64b \
     libcodec2_vndk.vendor:64 \
     libeffects:64 \
     libeffectsconfig.vendor:64 \
