@@ -230,6 +230,15 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/developer_gsi_keys.mk)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
 
+# Boot log catcher. When the device hangs before adbd comes up there is no way
+# to read logcat, and a hang is not a panic, so pstore keeps the previous
+# crash instead of the current boot. These scripts write dmesg and logcat to
+# /persist/xgsi, /metadata/xgsi or /cache/xgsi while the system is coming up.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-bootlog.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/xgsi-bootlog.rc \
+    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-bootlog.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/init/xgsi-bootlog.sh \
+    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-dmesg.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/init/xgsi-dmesg.sh
+
 PRODUCT_PACKAGES += \
     libnetutils.vendor
 
