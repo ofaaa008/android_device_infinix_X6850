@@ -236,8 +236,8 @@ PRODUCT_COPY_FILES += \
 # /persist/xgsi, /metadata/xgsi or /cache/xgsi while the system is coming up.
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/prebuilt/xgsi/xgsi-bootlog.rc:$(TARGET_COPY_OUT_SYSTEM)/etc/init/xgsi-bootlog.rc \
-    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-bootlog.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/init/xgsi-bootlog.sh \
-    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-dmesg.sh:$(TARGET_COPY_OUT_SYSTEM)/etc/init/xgsi-dmesg.sh
+    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-bootlog.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/xgsi-bootlog.sh \
+    $(LOCAL_PATH)/prebuilt/xgsi/xgsi-dmesg.sh:$(TARGET_COPY_OUT_SYSTEM)/bin/xgsi-dmesg.sh
 
 PRODUCT_PACKAGES += \
     libnetutils.vendor
