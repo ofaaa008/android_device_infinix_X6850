@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Drop this in .repo/local_manifests/ before syncing a fresh LineageOS 23.2
+    tree, so the three X6850 repositories land in the right places.
+-->
+<manifest>
+    <project name="ofaaa008/android_device_infinix_X6850"
+             path="device/infinix/X6850"
+             remote="github"
+             revision="main" />
+    <project name="ofaaa008/android_device_infinix_X6850-kernel"
+             path="device/infinix/X6850-kernel"
+             remote="github"
+             revision="main" />
+    <project name="ofaaa008/proprietary_vendor_infinix"
+             path="vendor/infinix/X6850"
+             remote="github"
+             revision="main" />
+</manifest>

@@ -8,8 +8,57 @@ Built from the user's own Android 15 service firmware for this device,
 marked "from the dump" below was read out of that firmware; everything still
 unknown is marked `TODO` in the file that needs it.
 
-**This tree has not been built, booted, or flashed.** Do not flash anything
-produced from it yet.
+**Builds.** The tree produces a complete, signed LineageOS 23.2 A/B OTA
+(`lineage-23.2-*-UNOFFICIAL-X6850.zip`, ~1.4 GB) with all ten stock firmware
+images in `RADIO/`. It has **not been flashed or booted yet** — see
+[Building](#building) for the exact commands and
+[Still open](#still-open) for what to expect on the first boot.
+
+## Building
+
+The build needs a full LineageOS 23.2 tree; the three X6850 repositories are
+cloned into it by `tools/local_manifest.xml`.
+
+```sh
+mkdir -p ~/lineage && cd ~/lineage
+repo init -u https://github.com/LineageOS/android.git -b lineage-23.2 --git-lfs
+mkdir -p .repo/local_manifests
+cp device/infinix/X6850/tools/local_manifest.xml .repo/local_manifests/  # after first sync
+repo sync -j"$(nproc)"
+```
+
+On a fresh tree, do the sync once, copy the local manifest from the checkout
+that arrived with it, and sync again. Then:
+
+```sh
+device/infinix/X6850/tools/setup-build.sh            # wpa sources + signing keys
+bash build.sh 2>&1 | tee build.log
+```
+
+`setup-build.sh` re-installs the two pieces that live outside the three
+repositories:
+
+* `hardware/mediatek/wpa_supplicant_8_lib` — the `lib_driver_cmd_mt66xx`
+  sources, kept in `tools/hardware-mediatek/` because LineageOS' own
+  `hardware/mediatek` does not ship them;
+* `vendor/lineage-priv/keys` — the signing keys. Pass a backup tarball as the
+  first argument to reuse the keys from an earlier build:
+  `tools/setup-build.sh ~/x6850-signing-keys.tar.gz`. Without the same keys a
+  new build cannot be installed over the old one.
+
+The release **must** be `bp4a`. `frameworks/hardware/interfaces/automotive/power/aidl`
+declares `min_sdk_version: "36"`, which the `ap3a` release (SDK 35) cannot
+satisfy, so `lunch lineage_X6850-bp4a-userdebug` is the only valid lunch target
+(`brunch lineage_X6850-userdebug` does not exist on 23.2).
+
+Roughly 15 minutes on 192 cores from cold, 8 with a warm `out/`.
+
+Regenerating the vendor tree — only needed when `proprietary-files.txt` or
+`extract-files.py` changes — is `tools/regenerate-vendor.sh [DUMP_DIR]`. It runs
+`extract-files.py`, flattens the output back into the vendor repository and
+re-applies the radio registration, which `extract_utils` always overwrites. Run
+it twice and the vendor repository is unchanged; that is how it was verified.
+
 
 ## What is in here
 
@@ -39,6 +88,13 @@ rootdir/
 sepolicy/vendor/file_contexts   placeholder, see file header
 vendor/symlinks.json        dump symlinks, real file -> link paths
 tools/
+  local_manifest.xml        clones the three X6850 repositories into a tree
+  setup-build.sh            re-installs the wpa sources and the signing keys
+  regenerate-vendor.sh      dump -> vendor repo, incl. the radio registration
+  hardware-mediatek/
+    wpa_supplicant_8_lib/   lib_driver_cmd_mt66xx, missing from LineageOS'
+                            hardware/mediatek but needed by the stock
+                            wpa_supplicant blob
   dump-device.sh            pulls the firmware from a rooted X6850
   make-dump-repo.py         builds a DumprX-style dump repo from a package
   extract-partition.py      super/ext4/erofs image -> directory tree
