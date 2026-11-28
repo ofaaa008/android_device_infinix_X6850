@@ -241,6 +241,12 @@ PRODUCT_PACKAGES += \
     android.hardware.security.rkp-V3-ndk.vendor:64 \
     libcppbor_external.vendor:64
 
+# Shims
+# The prebuilt sensors multihal and usb@1.2 HALs are patched to load this
+# shim, which supplies the libbase entry points they were linked against.
+PRODUCT_PACKAGES += \
+    libshim_X6850_base
+
 # Lights
 PRODUCT_PACKAGES += \
     android.hardware.light-service.lineage
