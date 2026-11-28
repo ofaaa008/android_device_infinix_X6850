@@ -319,6 +319,8 @@ vendor/lib/pbrogc02m3macro_mipi_raw_IdxMgr.so
 vendor/lib64/gc02m3macro_mipi_raw_IdxMgr.so
 vendor/lib64/pblcgc02m3macro_mipi_raw_IdxMgr.so
 vendor/lib64/pbrogc02m3macro_mipi_raw_IdxMgr.so
+vendor/lib64/libtran_sensorhub_oismgr.so
+vendor/lib64/libcam_camkit_utils.so
 vendor/lib64/libCamera_gc32e1mipiraw_360VideoHDR_1080P.so
 vendor/lib64/libCamera_gc32e1mipiraw_360VideoHDR_1080P_zoom1.so
 vendor/lib64/libCamera_gc32e1mipiraw_360VideoHDR_720P.so
