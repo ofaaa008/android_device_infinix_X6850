@@ -98,16 +98,24 @@ BOARD_USES_METADATA_PARTITION := true
 BOARD_USES_ODM_DLKIMAGE := true
 BOARD_USES_VENDOR_DLKMIMAGE := true
 
+# These have to match rootdir/etc/fstab.mt6789, which is the stock vendor fstab.
+# /system is the only partition listed with an ext4 alternative, so the other
+# logical partitions are stuck with whatever type the fstab names:
+#
+#   system_ext, product, vendor, vendor_dlkm   erofs only
+#   odm_dlkm                                   ext4 only
+#   system                                     erofs, then ext4
+#
+# Building system_ext or product as ext4 makes first stage mount fail with
+# "Failed to mount /system_ext" and panics init before anything else runs.
 ifneq ($(WITH_GMS),true)
-BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
 else
-BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
-BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 endif
-BOARD_ODM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_ODM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
