@@ -313,6 +313,12 @@ vendor/lib64/libCamera_s5khm6sxmipiraw_Resolution_ISZ_zoom.so
 vendor/lib64/libCamera_s5khm6sxmipiraw_Speedy_Night_zoom1.so
 vendor/lib64/libCamera_s5khm6sxmipiraw_Speedy_Night_zoom2.so
 vendor/lib64/libCamera_s5khm6sxmipiraw_Supernight_Preview.so
+vendor/lib/gc02m3macro_mipi_raw_IdxMgr.so
+vendor/lib/pblcgc02m3macro_mipi_raw_IdxMgr.so
+vendor/lib/pbrogc02m3macro_mipi_raw_IdxMgr.so
+vendor/lib64/gc02m3macro_mipi_raw_IdxMgr.so
+vendor/lib64/pblcgc02m3macro_mipi_raw_IdxMgr.so
+vendor/lib64/pbrogc02m3macro_mipi_raw_IdxMgr.so
 vendor/lib64/libCamera_gc32e1mipiraw_360VideoHDR_1080P.so
 vendor/lib64/libCamera_gc32e1mipiraw_360VideoHDR_1080P_zoom1.so
 vendor/lib64/libCamera_gc32e1mipiraw_360VideoHDR_720P.so
