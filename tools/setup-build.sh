@@ -50,7 +50,11 @@ if [ -d "$ROOT/hardware/mediatek" ]; then
     if [ -f "$WPA_DST/Android.bp" ]; then
         echo "already installed"
     else
-        cp -a "$WPA_SRC" "$WPA_DST"
+        mkdir -p "$WPA_DST"
+        cp -a "$WPA_SRC"/. "$WPA_DST"/
+        # Kept as a template in this repository: an Android.bp under tools/
+        # would be picked up by Soong and define lib_driver_cmd_mt66xx twice.
+        mv "$WPA_DST/Android.bp.template" "$WPA_DST/Android.bp"
         echo "installed lib_driver_cmd_mt66xx sources"
     fi
 else
